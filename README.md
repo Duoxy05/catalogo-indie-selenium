@@ -4,8 +4,9 @@ Proyecto individual de **Programación III (ITLA)** · Tarea 4.
 Aplicación web Flask con login y CRUD de juegos, automatizada con **Selenium WebDriver + pytest**
 usando el patrón **Page Object**. Genera un **reporte HTML** con una **captura de pantalla por escenario**.
 
-- Tablero Jira (historias de usuario): `PEGAR-AQUÍ-EL-ENLACE`
-- Video demostrativo: `PEGAR-AQUÍ-EL-ENLACE`
+- Tablero Jira (historias de usuario): Jira: https://farmalote.atlassian.net/jira/software/projects/CIS/boards/35
+Acceso: profesor con rol Lector; invitación enviada al monitor (edwintejadar@gmail.com).
+- Video demostrativo: https://youtu.be/mDCTL-u7pog
 
 ## Estructura
 
@@ -49,7 +50,7 @@ DEMO_DELAY=0.7 pytest           # con pausas, ideal para grabar el video
 ```
 
 `pytest` levanta la app Flask sola (puerto 5055, base de datos temporal) y la apaga al terminar.
-Para usar la app a mano: `python app.py` → http://127.0.0.1:500 · usuario `admin` / clave `Admin123*`.
+Para usar la app a mano: `python app.py` → http://127.0.0.1:5000 · usuario `admin` / clave `Admin123*`.
 
 Resultados: `reportes/reporte_pruebas.html` y `capturas/*.png`.
 
