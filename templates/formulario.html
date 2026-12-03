@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Nuevo juego' if modo == 'nuevo' else 'Editar juego' }} · Catálogo de juegos indie{% endblock %}
+{% block barra %}
+<header class="barra"><h1>Catálogo de juegos indie</h1>
+  <div><a href="{{ url_for('logout') }}">Cerrar sesión</a></div></header>
+{% endblock %}
+{% block contenido %}
+<div class="tarjeta">
+  <h2 id="titulo-formulario">{{ 'Nuevo juego' if modo == 'nuevo' else 'Editar juego' }}</h2>
+  <form method="post" id="form-juego" novalidate>
+    {% if errores.general %}<div class="alerta-error" id="error-general">{{ errores.general }}</div>{% endif %}
+
+    {% for campo, etiqueta in [('titulo','Título'),('desarrollador','Desarrollador'),('anio','Año de lanzamiento'),('horas','Horas de juego')] %}
+      <label for="{{ campo }}">{{ etiqueta }}</label>
+      <input type="text" id="{{ campo }}" name="{{ campo }}" value="{{ datos[campo] }}" autocomplete="off">
+      {% if errores[campo] %}<p class="error" id="error-{{ campo }}">{{ errores[campo] }}</p>{% endif %}
+    {% endfor %}
+
+    <div class="acciones">
+      <button type="submit" class="btn" id="btn-guardar">Guardar</button>
+      <a class="btn sec" id="btn-cancelar" href="{{ url_for('listar_juegos') }}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

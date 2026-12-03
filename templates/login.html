@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión · Catálogo de juegos indie{% endblock %}
+{% block contenido %}
+<div class="tarjeta login">
+  <h2 id="titulo-login">Iniciar sesión</h2>
+  <form method="post" id="form-login" novalidate>
+    <label for="usuario">Usuario</label>
+    <input type="text" id="usuario" name="usuario" maxlength="50" autocomplete="off">
+    <label for="clave">Contraseña</label>
+    <input type="password" id="clave" name="clave" autocomplete="off">
+    {% if error %}<div class="alerta-error" id="mensaje-error">{{ error }}</div>{% endif %}
+    <div class="acciones"><button type="submit" class="btn" id="btn-login">Entrar</button></div>
+  </form>
+</div>
+{% endblock %}

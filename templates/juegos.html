@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block titulo %}Juegos · Catálogo de juegos indie{% endblock %}
+{% block barra %}
+<header class="barra">
+  <h1>Catálogo de juegos indie</h1>
+  <div><span id="bienvenida">Bienvenido, {{ usuario }}</span>
+  <a href="{{ url_for('logout') }}" id="btn-logout">Cerrar sesión</a></div>
+</header>
+{% endblock %}
+{% block contenido %}
+<div class="tarjeta">
+  {% with mensajes = get_flashed_messages() %}
+    {% if mensajes %}<div class="alerta-ok" id="mensaje-exito">{{ mensajes[0] }}</div>{% endif %}
+  {% endwith %}
+
+  <div class="barra-herramientas">
+    <form method="get" class="buscador" action="{{ url_for('listar_juegos') }}">
+      <input type="text" id="q" name="q" value="{{ q }}" placeholder="Buscar por título o desarrollador">
+      <button type="submit" class="btn sec" id="btn-buscar">Buscar</button>
+    </form>
+    <a class="btn" id="btn-nuevo" href="{{ url_for('crear_juego') }}">Nuevo juego</a>
+  </div>
+  <div class="total">Total de juegos: <span id="total-juegos">{{ juegos|length }}</span></div>
+
+  {% if juegos %}
+  <table id="tabla-juegos">
+    <thead><tr><th>Título</th><th>Desarrollador</th><th>Año</th><th>Horas de juego</th><th>Acciones</th></tr></thead>
+    <tbody>
+    {% for l in juegos %}
+      <tr class="fila-juego" data-id="{{ l.id }}">
+        <td class="col-titulo">{{ l.titulo }}</td>
+        <td class="col-desarrollador">{{ l.desarrollador }}</td>
+        <td class="col-anio">{{ l.anio }}</td>
+        <td class="col-horas">{{ l.horas }}</td>
+        <td class="acc">
+          <a class="btn sec btn-editar" id="btn-editar-{{ l.id }}" href="{{ url_for('editar_juego', juego_id=l.id) }}">Editar</a>
+          <form method="post" action="{{ url_for('eliminar_juego', juego_id=l.id) }}"
+                data-mensaje="¿Eliminar el juego «{{ l.titulo }}»?"
+                onsubmit="return confirm(this.dataset.mensaje)">
+            <button type="submit" class="btn peligro btn-eliminar" id="btn-eliminar-{{ l.id }}">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="vacio" id="sin-resultados">
+    {% if q %}No se encontraron juegos para «{{ q }}».{% else %}No hay juegos registrados todavía.{% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
